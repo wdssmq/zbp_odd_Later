@@ -276,6 +276,7 @@ function odd_Later_GetItems($uid = '')
                 'name' => $curName,
                 'url' => $curUrl,
                 'title' => isset($item['title']) ? (string) $item['title'] : '',
+                'desc' => isset($item['desc']) ? (string) $item['desc'] : '',
                 'bvid' => isset($item['bvid']) ? (string) $item['bvid'] : odd_Later_ParseBvid($curUrl),
                 // 提交时间
                 'pickTime' => isset($item['pickTime']) ? (int) $item['pickTime'] : 0,
@@ -296,7 +297,7 @@ function odd_Later_GetItems($uid = '')
 }
 
 // 保存推送条目：uid 匹配 + name 一致 + url 合法 + title 非空 + 去重
-// $data = array("uid" => "", "name" => "", "url" => "", "title" => "", "pubTime" => "", "pickTime" => "")
+// $data = array("uid" => "", "name" => "", "url" => "", "title" => "", "pubTime" => "", "pickTime" => "", "desc" => "")
 // pubTime 为视频发布时间、pickTime 为提交时间，均为 Y-m-d H:i:s
 // 返回 array("err" => int, "msg" => "", "uid" => "", "url" => "", "bvid" => "", "pubTime" => int, "pickTime" => int)
 function odd_Later_SaveItem($data)
@@ -306,6 +307,7 @@ function odd_Later_SaveItem($data)
     $name = isset($data['name']) ? trim((string) $data['name']) : '';
     $url = isset($data['url']) ? trim((string) $data['url']) : '';
     $title = isset($data['title']) ? trim((string) $data['title']) : '';
+    $desc = isset($data['desc']) ? trim((string) $data['desc']) : '';
     $rlt['uid'] = $uid;
     $rlt['url'] = $url;
     $bvid = odd_Later_ParseBvid($url);
@@ -382,6 +384,7 @@ function odd_Later_SaveItem($data)
     array_unshift($obj['urls'], [
         'url' => $url,
         'title' => $title,
+        'desc' => $desc,
         'bvid' => $bvid,
         'pickTime' => $pickTime,
         'pubTime' => $pubTime,

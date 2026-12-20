@@ -76,6 +76,7 @@ $demo = [
     'title' => '标题',
     'pubTime' => date('Y-m-d 00:00:00', strtotime('-1 day')),
     'pickTime' => date('Y-m-d H:i:s'),
+    'desc' => '视频简介',
 ];
 $firstCfg = empty($arrCfg) ? [] : reset($arrCfg);
 if (isset($firstCfg['uid'])) {

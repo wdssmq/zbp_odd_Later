@@ -29,7 +29,10 @@ function odd_Later_Feed()
         $Title = "[{$item->name}]{$item->title}";
         // odd_Later_LeanCache($item, $Title);
         $URL = "{$item->url}";
-        $Content = "<p><a href=\"{$item->url}\" rel=\"noreferrer\">{$item->title}</a></p>";
+        $Content = "";
+        if (isset($item->desc) && '' !== $item->desc) {
+            $Content .= "<p>摘要：</p><p>" . nl2br(htmlspecialchars($item->desc, ENT_QUOTES, 'UTF-8')) . "</p>";
+        }
         $Content .= "<p>uid: {$item->uid} / bvid: {$item->bvid}</p>";
         // 发布时间与提交时间，统一格式 Y-m-d H:i:s
         $strPub = odd_Later_TimeFormat($item->pubTime);
@@ -51,7 +54,7 @@ function odd_Later_Feed()
     return true;
 }
 // 外部推送入口：zb_system/cmd.php?act=ajax&src=odd_Later&token=xxx
-// POST 报文：{"uid": 123, "name": "up主名", "url": "https://...", "title": "标题", "pubTime": "2026-10-01 00:00:00", "pickTime": "2026-10-27 14:03:21"}
+// POST 报文：{"uid": 123, "name": "up主名", "url": "https://...", "title": "标题", "pubTime": "2026-10-01 00:00:00", "pickTime": "2026-10-27 14:03:21", "desc": "视频简介"}
 // pubTime：视频发布时间；pickTime：提交时间；格式均为 Y-m-d H:i:s
 function odd_Later_Ajax($src)
 {
@@ -82,6 +85,8 @@ function odd_Later_Ajax($src)
             'pubTime' => isset($obj->pubTime) ? $obj->pubTime : '',
             // 提交时间，格式 Y-m-d H:i:s；缺失时取服务端当前时间
             'pickTime' => isset($obj->pickTime) ? $obj->pickTime : '',
+            // 视频简介，作为摘要
+            'desc' => isset($obj->desc) ? $obj->desc : '',
         ];
         $rlt = odd_Later_SaveItem($data);
     }
