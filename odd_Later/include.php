@@ -24,25 +24,26 @@ function odd_Later_Feed()
 
     $GLOBALS['hooks']['Filter_Plugin_ViewFeed_Begin']['odd_Later_Feed'] = PLUGIN_EXITSIGNAL_RETURN;
     $rss2 = new Rss2('[稍后查看][bili]' . $zbp->name, $zbp->host, $zbp->subname);
+    $tpl = <<<HTML
+        {{desc}}<p>uid: {{uid}} / bvid: {{bvid}}</p>{{pub}}{{pick}}
+        HTML;
     foreach ($items as $item) {
         $item = (object) $item;
         $Title = "[{$item->name}]{$item->title}";
         // odd_Later_LeanCache($item, $Title);
         $URL = "{$item->url}";
-        $Content = '';
-        if (isset($item->desc) && '' !== $item->desc) {
-            $Content .= '<p>摘要：</p><p>' . nl2br(htmlspecialchars($item->desc, ENT_QUOTES, 'UTF-8')) . '</p>';
-        }
-        $Content .= "<p>uid: {$item->uid} / bvid: {$item->bvid}</p>";
         // 发布时间与提交时间，统一格式 Y-m-d H:i:s
         $strPub = odd_Later_TimeFormat($item->pubTime);
         $strPick = odd_Later_TimeFormat($item->pickTime);
-        if ('' !== $strPub) {
-            $Content .= "<p>发布：{$strPub}</p>";
-        }
-        if ('' !== $strPick) {
-            $Content .= "<p>提交：{$strPick}</p>";
-        }
+        $strDesc = isset($item->desc) ? nl2br(htmlspecialchars((string) $item->desc, ENT_QUOTES, 'UTF-8')) : '';
+        $map = [
+            '{{desc}}' => '' === $strDesc ? '' : "<p>摘要：</p><p>{$strDesc}</p>",
+            '{{uid}}' => $item->uid,
+            '{{bvid}}' => $item->bvid,
+            '{{pub}}' => '' === $strPub ? '' : "<p>发布：{$strPub}</p>",
+            '{{pick}}' => '' === $strPick ? '' : "<p>提交：{$strPick}</p>",
+        ];
+        $Content = strtr($tpl, $map);
         $rss2->addItem($Title, $URL, $Content, $item->pickTime);
     }
     header('Content-type:text/xml; Charset=utf-8');
