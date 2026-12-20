@@ -24,7 +24,7 @@ function odd_Later_Feed()
 
     $GLOBALS['hooks']['Filter_Plugin_ViewFeed_Begin']['odd_Later_Feed'] = PLUGIN_EXITSIGNAL_RETURN;
     $rss2 = new Rss2('[稍后查看][bili]' . $zbp->name, $zbp->host, $zbp->subname);
-    $tpl = <<<HTML
+    $tpl = <<<'HTML'
         {{desc}}<p>uid: {{uid}} / bvid: {{bvid}}</p>{{pub}}{{pick}}
         HTML;
     foreach ($items as $item) {
