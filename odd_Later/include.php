@@ -29,9 +29,9 @@ function odd_Later_Feed()
         $Title = "[{$item->name}]{$item->title}";
         // odd_Later_LeanCache($item, $Title);
         $URL = "{$item->url}";
-        $Content = "";
+        $Content = '';
         if (isset($item->desc) && '' !== $item->desc) {
-            $Content .= "<p>摘要：</p><p>" . nl2br(htmlspecialchars($item->desc, ENT_QUOTES, 'UTF-8')) . "</p>";
+            $Content .= '<p>摘要：</p><p>' . nl2br(htmlspecialchars($item->desc, ENT_QUOTES, 'UTF-8')) . '</p>';
         }
         $Content .= "<p>uid: {$item->uid} / bvid: {$item->bvid}</p>";
         // 发布时间与提交时间，统一格式 Y-m-d H:i:s
@@ -49,7 +49,7 @@ function odd_Later_Feed()
     ob_clean();
     echo $rss2->saveXML();
 
-    exit();
+    exit;
 
     return true;
 }
@@ -112,44 +112,44 @@ function odd_Later_Path($file, $t = 'path')
     $result = $zbp->{$t} . 'zb_users/plugin/odd_Later/';
 
     switch ($file) {
-    case 'log':
-      return $result . 'cache/log.txt';
+        case 'log':
+            return $result . 'cache/log.txt';
 
-      break;
+            break;
 
-    case 'cache':
-      return $result . 'cache/';
+        case 'cache':
+            return $result . 'cache/';
 
-      break;
+            break;
 
-    case 'u-bili':
-      return $result . 'usr/bili.json';
+        case 'u-bili':
+            return $result . 'usr/bili.json';
 
-      break;
+            break;
 
-    case 'v-bili':
-      return $result . 'var/bili.json';
+        case 'v-bili':
+            return $result . 'var/bili.json';
 
-      break;
+            break;
 
-    case 'usr':
-      return $result . 'usr/';
+        case 'usr':
+            return $result . 'usr/';
 
-      break;
+            break;
 
-    case 'var':
-      return $result . 'var/';
+        case 'var':
+            return $result . 'var/';
 
-      break;
+            break;
 
-    case 'main':
-      return $result . 'main.php';
+        case 'main':
+            return $result . 'main.php';
 
-      break;
+            break;
 
-    default:
-      return $result . $file;
-  }
+        default:
+            return $result . $file;
+    }
 }
 // LeanCloud 服务将停，已停用；代码保留以备考古或换服务时参考
 // feed 中的调用见 odd_Later_Feed()，同样是注释状态

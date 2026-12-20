@@ -15,12 +15,12 @@ $action = 'root';
 if (!$zbp->CheckRights($action)) {
     $zbp->ShowError(6);
 
-    exit();
+    exit;
 }
 if (!$zbp->CheckPlugin('odd_Later')) {
     $zbp->ShowError(48);
 
-    exit();
+    exit;
 }
 $act = GetVars('act', 'GET');
 $suc = GetVars('suc', 'GET');
